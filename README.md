@@ -1,10 +1,14 @@
 # Canvas Backup
 
-Canvas Backup is a Python command-line tool for backing up your Canvas LMS assignment submissions.
+Canvas Backup is a Python command-line tool that archives Canvas LMS submissions and feedback locally.
 
 It uses the official Canvas API, a personal access token, and local `.env` configuration to download submitted files, teacher feedback attachments, comments, grades, and assignment metadata into an organized folder structure.
 
 > Built for students who want a clean local archive of their university work without downloading each assignment manually.
+
+## Tech stack
+
+Python 3.10+, Canvas REST API, Requests, python-dotenv, and tqdm.
 
 ## Features
 
@@ -19,27 +23,15 @@ It uses the official Canvas API, a personal access token, and local `.env` confi
 - Optional interactive menu.
 - Safe `.env`-based token handling.
 
-## Output structure
+## Quick start
 
-```text
-downloads/
-└── Course name [206875]/
-    └── Assignment name [123456]/
-        ├── my_submission_files/
-        │   └── submitted_file.pdf
-        ├── feedback_files/
-        │   └── teacher_feedback.pdf
-        ├── feedback.txt
-        └── metadata.json
-```
-
-## Requirements
+### Requirements
 
 - Python 3.10+
 - Canvas LMS account
 - Canvas personal access token
 
-## Installation
+### Installation
 
 Clone or download the project, then open the folder in your terminal or PyCharm.
 
@@ -67,7 +59,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Configuration
+### Configuration
 
 Copy `.env.example` as `.env`.
 
@@ -94,7 +86,7 @@ REQUEST_TIMEOUT=30
 DOWNLOAD_TIMEOUT=60
 ```
 
-### Token safety
+#### Token safety
 
 Your Canvas token works like a password for the API.
 
@@ -106,7 +98,7 @@ Never:
 
 If your token is exposed, revoke or regenerate it immediately from Canvas settings.
 
-## Usage
+### Usage
 
 Test authentication:
 
@@ -179,6 +171,20 @@ canvas-backup/
 ├── main.py
 ├── README.md
 └── requirements.txt
+```
+
+### Output structure
+
+```text
+downloads/
+└── Course name [206875]/
+    └── Assignment name [123456]/
+        ├── my_submission_files/
+        │   └── submitted_file.pdf
+        ├── feedback_files/
+        │   └── teacher_feedback.pdf
+        ├── feedback.txt
+        └── metadata.json
 ```
 
 ## Design notes
