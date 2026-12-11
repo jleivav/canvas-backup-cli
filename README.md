@@ -1,6 +1,6 @@
 # Canvas Backup
 
-Canvas Backup is a Python command-line tool for backing up your Canvas LMS assignment submissions.
+Canvas Backup is a Python command-line tool that archives Canvas LMS submissions and feedback locally.
 
 It uses the official Canvas API, a personal access token, and local `.env` configuration to download submitted files, teacher feedback attachments, comments, grades, and assignment metadata into an organized folder structure.
 
